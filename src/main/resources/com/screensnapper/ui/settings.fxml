@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.RadioButton?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.ToggleGroup?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox spacing="10.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.screensnapper.ui.SettingsController">
+    <children>
+        <GridPane hgap="10.0" vgap="10.0">
+            <children>
+                <Label text="Save Directory:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                <HBox spacing="5.0" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                    <children>
+                        <TextField fx:id="dirField" prefWidth="300.0" />
+                        <Button mnemonicParsing="false" onAction="#handleBrowse" text="Browse" />
+                    </children>
+                </HBox>
+                
+                <Label text="Naming Strategy:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                <HBox spacing="10.0" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                    <children>
+                        <RadioButton fx:id="timestampRadio" text="Timestamp">
+                            <toggleGroup>
+                                <ToggleGroup fx:id="strategyGroup" />
+                            </toggleGroup>
+                        </RadioButton>
+                        <RadioButton fx:id="templateRadio" text="Template" toggleGroup="$strategyGroup" />
+                    </children>
+                </HBox>
+
+                <Label text="Pattern:" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                <VBox spacing="2.0" GridPane.columnIndex="1" GridPane.rowIndex="2">
+                    <children>
+                        <TextField fx:id="patternField" />
+                        <Label fx:id="patternHelpLabel" text="Hint..." style="-fx-font-size: 10; -fx-text-fill: grey;" />
+                    </children>
+                </VBox>
+                
+                <Label text="Hotkey:" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+                <Label fx:id="hotkeyLabel" text="Press key to set..." style="-fx-border-color: grey; -fx-padding: 5;" GridPane.columnIndex="1" GridPane.rowIndex="3" onMouseClicked="#handleHotkeyFocus" />
+            </children>
+        </GridPane>
+        <HBox alignment="CENTER_RIGHT" spacing="10.0">
+            <children>
+                <Button mnemonicParsing="false" onAction="#handleSave" text="Save &amp; Apply" />
+            </children>
+        </HBox>
+    </children>
+    <padding>
+        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+    </padding>
+</VBox>
